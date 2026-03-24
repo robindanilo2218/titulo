@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orden de Purga Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+        
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #09090b; /* Zinc 950 */
+            color: #d4d4d8; /* Zinc 300 */
+        }
+
+        .brutal-border {
+            border: 2px solid #dc2626; /* Red 600 */
+            box-shadow: 4px 4px 0px #dc2626;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .brutal-border:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #dc2626;
+        }
+
+        .glitch-text {
+            text-shadow: 2px 0 red, -2px 0 blue;
+            animation: glitch-anim 2s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { text-shadow: 2px 0 red, -2px 0 blue; }
+            50% { text-shadow: -2px 0 red, 2px 0 blue; }
+            100% { text-shadow: 2px 0 red, -2px 0 blue; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626; 
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center">
+
+    <!-- OVERLAY MODAL FOR EXCUSES -->
+    <div id="punishmentModal" class="fixed inset-0 bg-black/90 z-50 hidden flex-col justify-center items-center p-4">
+        <div class="bg-zinc-900 border-4 border-red-600 p-8 max-w-2xl w-full text-center">
+            <h2 class="text-4xl text-red-500 font-bold mb-4 uppercase animate-pulse">¡ALERTA DE MEDIOCRIDAD!</h2>
+            <p id="modalText" class="text-xl md:text-2xl text-white mb-8"></p>
+            <button onclick="closeModal()" class="bg-red-600 text-white px-8 py-3 text-xl font-bold uppercase hover:bg-red-700 transition-colors w-full">
+                ACEPTO MI CULPA
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main id="mainContent" class="max-w-4xl w-full space-y-12">
+        
+        <!-- HEADER -->
+        <header class="text-center space-y-4 border-b-4 border-red-600 pb-8">
+            <div class="text-6xl mb-4">🚩</div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white uppercase tracking-tighter">
+                Sentencia contra la pereza y el <span class="text-red-600">fraude profesional</span>
+            </h1>
+            <p class="text-xl text-red-400 font-bold tracking-widest uppercase">
+                Asunto: Ejecución de tu ego y fin de la simulación.
+            </p>
+        </header>
+
+        <!-- INTRODUCTION -->
+        <section class="bg-zinc-900 p-6 md:p-8 border-l-4 border-red-600 text-lg md:text-xl space-y-4 leading-relaxed">
+            <p>
+                <strong class="text-red-500">Camarada, deja de engañarte.</strong> Ir a la universidad y no leer es como comprarte un uniforme de soldado y nunca ir al frente: eres un estorbo. Tu título no es una medalla, es una deuda que tienes con la sociedad y con tu propia familia. Si crees que por ir a clases ya eres un "profesional", eres el mayor fraude de este país.
+            </p>
+            <p>
+                <strong class="text-white">El "no tengo tiempo" es una mentira criminal.</strong> Es la excusa de los mediocres para seguir siendo esclavos de su propia flojera. Cada vez que dices que "no tienes tiempo" para abrir un <strong class="text-red-500 uppercase">libro</strong>, estás aceptando que eres un inútil por elección. La procrastinación no es un mal hábito, es un acto de sabotaje contra el mundo real que espera algo de ti.
+            </p>
+            <p>
+                Tu ego es un tumor que te hace creer que eres importante sin haber demostrado nada. Si no tienes la disciplina de terminar un <strong class="text-red-500 uppercase">libro</strong>, no tienes derecho a que nadie te respete.
+            </p>
+        </section>
+
+        <!-- INTERACTIVE EXCUSE CONFESSION -->
+        <section class="space-y-6 bg-black p-6 border border-zinc-800">
+            <h2 class="text-2xl text-white font-bold uppercase border-b-2 border-zinc-800 pb-2">Tribunal de Confesión Inmediata</h2>
+            <p class="text-zinc-400">Selecciona la excusa barata que usas todos los días para no leer:</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button onclick="triggerPunishment('Mañana empiezo a leer el libro.', 'TE QUEDARÁS ATRÁS MIENTRAS LA VIDA TE PASA POR ENCIMA. El mañana es el cementerio de los mediocres.')" class="brutal-border bg-zinc-900 p-4 text-left hover:text-red-500">
+                    "Mañana empiezo a leer..."
+                </button>
+                <button onclick="triggerPunishment('Yo no necesito leer eso.', 'SERÁS EL HAZMERREÍR DE QUIENES SÍ SE PREPARAN. Tu soberbia es tu condena a la ignorancia eterna.')" class="brutal-border bg-zinc-900 p-4 text-left hover:text-red-500">
+                    "Yo ya sé cómo funciona eso."
+                </button>
+                <button onclick="triggerPunishment('No tengo tiempo.', 'ERES UN ANALFABETO PROFESIONAL. Un estorbo para el progreso. Tienes tiempo para redes sociales, pero no para tu cerebro.')" class="brutal-border bg-zinc-900 p-4 text-left hover:text-red-500">
+                    "Es que no tengo tiempo."
+                </button>
+                <button onclick="triggerPunishment('La universidad ya me enseñó.', 'SERÁS REEMPLAZADO POR ALGUIEN CON HAMBRE. Tu título es solo papel; la competencia real te va a aplastar.')" class="brutal-border bg-zinc-900 p-4 text-left hover:text-red-500">
+                    "Ya me gradué, ya cumplí."
+                </button>
+            </div>
+        </section>
+
+        <!-- BOOKS SECTION -->
+        <section class="space-y-8">
+            <h2 class="text-3xl text-red-600 font-bold uppercase text-center glitch-text">Suministros de Lectura Obligatoria</h2>
+            <p class="text-center text-zinc-400 uppercase tracking-widest">(La ignorancia se paga con el fracaso)</p>
+
+            <div class="space-y-6">
+                <!-- BOOK 1 -->
+                <div class="bg-zinc-900 p-6 brutal-border relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase">Libro 01</div>
+                    <h3 class="text-2xl text-white font-bold mb-2">Véndele a la mente, no a la gente <span class="text-zinc-500 text-lg block md:inline">(Jürgen Klaric)</span></h3>
+                    <div class="space-y-2 mt-4">
+                        <p><span class="text-red-500 font-bold uppercase">El Delito:</span> Crees que eres inteligente, pero no sabes ni explicar una idea básica a los demás.</p>
+                        <p><span class="text-red-500 font-bold uppercase">La Terapia:</span> Este <strong class="text-white">libro</strong> te enseña que somos animales biológicos. Si no entiendes cómo funciona el cerebro, tus palabras no valen nada.</p>
+                        <p><span class="text-red-500 font-bold uppercase">El Castigo:</span> Si ignoras este <strong class="text-white">libro</strong>, seguirás siendo un fantasma al que nadie escucha. Irrelevancia absoluta.</p>
+                    </div>
+                    <label class="flex items-center space-x-3 mt-6 p-3 bg-black cursor-pointer hover:bg-zinc-800 transition-colors">
+                        <input type="checkbox" class="book-checkbox w-6 h-6 accent-red-600" onchange="checkProgress()">
+                        <span class="text-zinc-300 font-bold uppercase text-sm md:text-base">Entiendo las consecuencias de no leer este libro</span>
+                    </label>
+                </div>
+
+                <!-- BOOK 2 -->
+                <div class="bg-zinc-900 p-6 brutal-border relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase">Libro 02</div>
+                    <h3 class="text-2xl text-white font-bold mb-2">Las 21 leyes del liderazgo <span class="text-zinc-500 text-lg block md:inline">(John C. Maxwell)</span></h3>
+                    <div class="space-y-2 mt-4">
+                        <p><span class="text-red-500 font-bold uppercase">El Delito:</span> Quieres mandar, pero no sabes ni tender tu cama. Eres un turista de la vida.</p>
+                        <p><span class="text-red-500 font-bold uppercase">La Terapia:</span> La "Ley del Tope" en este <strong class="text-white">libro</strong> dice que nunca serás más grande que tu disciplina. Si no puedes liderar tu propio tiempo para leer, no sirves para nada.</p>
+                        <p><span class="text-red-500 font-bold uppercase">El Castigo:</span> El que no aplica este <strong class="text-white">libro</strong> será un peón toda su vida, recibiendo órdenes de los disciplinados.</p>
+                    </div>
+                    <label class="flex items-center space-x-3 mt-6 p-3 bg-black cursor-pointer hover:bg-zinc-800 transition-colors">
+                        <input type="checkbox" class="book-checkbox w-6 h-6 accent-red-600" onchange="checkProgress()">
+                        <span class="text-zinc-300 font-bold uppercase text-sm md:text-base">Acepto mi nulidad si no estudio este libro</span>
+                    </label>
+                </div>
+
+                <!-- BOOK 3 -->
+                <div class="bg-zinc-900 p-6 brutal-border relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase">Libro 03</div>
+                    <h3 class="text-2xl text-white font-bold mb-2">Cómo ganar amigos e influir... <span class="text-zinc-500 text-lg block md:inline">(Dale Carnegie)</span></h3>
+                    <div class="space-y-2 mt-4">
+                        <p><span class="text-red-500 font-bold uppercase">El Delito:</span> Tu soberbia te hace creer que no necesitas a nadie. Eres un pedante solo y amargado.</p>
+                        <p><span class="text-red-500 font-bold uppercase">La Terapia:</span> Este <strong class="text-white">libro</strong> es para bajarte de la nube. Para ser alguien en el mundo real, deja de pensar en ti y empieza a servir a la gente.</p>
+                        <p><span class="text-red-500 font-bold uppercase">El Castigo:</span> La soledad profesional. Estudia este <strong class="text-white">libro</strong> o quédate solo con tu ego mientras los demás avanzan.</p>
+                    </div>
+                    <label class="flex items-center space-x-3 mt-6 p-3 bg-black cursor-pointer hover:bg-zinc-800 transition-colors">
+                        <input type="checkbox" class="book-checkbox w-6 h-6 accent-red-600" onchange="checkProgress()">
+                        <span class="text-zinc-300 font-bold uppercase text-sm md:text-base">Renuncio a mi ego y me comprometo a leer el libro</span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <!-- MANTRAS / SOVIET THERAPY PHRASES -->
+        <section class="space-y-6 bg-black p-6 md:p-8 border-2 border-red-900 shadow-[inset_0_0_20px_rgba(220,38,38,0.2)]">
+            <h2 class="text-3xl text-white font-black uppercase tracking-tighter border-b-4 border-red-600 pb-2 inline-block">
+                Mantras de Terapia Soviética
+            </h2>
+            <p class="text-zinc-400 uppercase text-sm font-bold tracking-widest">
+                Repite estas verdades hasta destruir tu ego:
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors">
+                    <p class="text-lg text-white font-bold italic">
+                        "La universidad te dio un mapa, pero tú sigues sentado en la entrada del camino quejándote del clima."
+                    </p>
+                </div>
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors">
+                    <p class="text-lg text-white font-bold italic">
+                        "El diploma no te quita lo egoísta, ni te cura la procrastinación. Eres un aficionado con título."
+                    </p>
+                </div>
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors">
+                    <p class="text-lg text-white font-bold italic">
+                        "No hay GULAG más frío que el de una vida desperdiciada en la procrastinación."
+                    </p>
+                </div>
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors">
+                    <p class="text-lg text-white font-bold italic">
+                        "El libro es el fusil de la mente; la disciplina es la pólvora. Si no disparas, ya estás muerto."
+                    </p>
+                </div>
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors">
+                    <p class="text-lg text-white font-bold italic">
+                        "Tu ego es un lujo burgués que no te puedes permitir. Es el techo de tu éxito."
+                    </p>
+                </div>
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors">
+                    <p class="text-lg text-white font-bold italic">
+                        "La procrastinación no es un defecto; es un acto de alta traición contra tu propio progreso."
+                    </p>
+                </div>
+                <div class="border-l-4 border-red-600 pl-4 py-2 hover:bg-zinc-900 transition-colors md:col-span-2 bg-zinc-900 p-4 brutal-border mt-4">
+                    <p class="text-xl text-red-500 font-black uppercase text-center">
+                        "El libro no se lee por placer, se lee por supervivencia. El que no lee, solo es ganado esperando el matadero del mercado laboral."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PUNISHMENT TABLE -->
+        <section class="overflow-x-auto border-4 border-zinc-800">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-red-700 text-white uppercase text-sm md:text-base">
+                        <th class="p-4 border-b-4 border-black">Crimen de Carácter</th>
+                        <th class="p-4 border-b-4 border-black">Realidad del Castigo</th>
+                    </tr>
+                </thead>
+                <tbody class="text-zinc-300 bg-zinc-900">
+                    <tr class="border-b border-zinc-800 hover:bg-zinc-800">
+                        <td class="p-4 font-bold text-white">Procrastinación</td>
+                        <td class="p-4">Te quedarás atrás mientras la vida te pasa por encima.</td>
+                    </tr>
+                    <tr class="border-b border-zinc-800 hover:bg-zinc-800">
+                        <td class="p-4 font-bold text-white">Soberbia / Ego</td>
+                        <td class="p-4">Serás el hazmerreír de quienes sí se preparan.</td>
+                    </tr>
+                    <tr class="border-b border-zinc-800 hover:bg-zinc-800">
+                        <td class="p-4 font-bold text-white">Falta de Lectura</td>
+                        <td class="p-4 text-red-400 font-bold">Analfabeto profesional. Un estorbo para el progreso.</td>
+                    </tr>
+                    <tr class="hover:bg-zinc-800">
+                        <td class="p-4 font-bold text-white">Vagancia Mental</td>
+                        <td class="p-4">Serás reemplazado por alguien que sí tiene hambre de aprender.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- FOOTER / CALL TO ACTION -->
+        <footer class="text-center py-12 border-t border-zinc-800 space-y-8">
+            <blockquote class="text-xl md:text-2xl font-bold italic text-zinc-500 border-l-4 border-zinc-700 pl-4 text-left max-w-3xl mx-auto">
+                "El <strong class="text-white">libro</strong> no es para entretenerte, es para armarte. El que no lee no tiene derecho a opinar, solo a obedecer."
+            </blockquote>
+            
+            <div class="bg-black p-6 md:p-8 brutal-border">
+                <h3 class="text-2xl font-bold text-white uppercase mb-4">Firma tu Declaración de Supervivencia</h3>
+                <p class="text-zinc-400 mb-6" id="progressText">Acepta las condiciones de los 3 libros para habilitar tu reeducación.</p>
+                
+                <button id="submitBtn" disabled onclick="executePurge()" class="w-full py-4 text-2xl font-black uppercase tracking-widest bg-zinc-800 text-zinc-600 cursor-not-allowed transition-all duration-300">
+                    Iniciar Reeducación
+                </button>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- SUCCESS / FINAL SCREEN (Hidden by default) -->
+    <div id="finalScreen" class="hidden fixed inset-0 bg-red-700 z-50 flex-col justify-center items-center p-4 text-center">
+        <div class="text-8xl mb-8 animate-bounce">💀</div>
+        <h1 class="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter glitch-text mb-6">
+            REEDUCACIÓN INICIADA
+        </h1>
+        <p class="text-2xl md:text-3xl text-black font-bold uppercase max-w-2xl bg-white p-4">
+            Ya no hay excusas. Cierra esta ventana, abre un libro y deja de ser un parásito del sistema.
+        </p>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Excuse Modal Logic
+        const modal = document.getElementById('punishmentModal');
+        const modalText = document.getElementById('modalText');
+
+        function triggerPunishment(excuse, punishment) {
+            modalText.innerHTML = `<span class="text-zinc-400 block text-sm mb-2">Tu Excusa: "${excuse}"</span><span class="font-bold text-red-500 uppercase">REALIDAD:</span> <br/> ${punishment}`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Checkbox Logic for the Final Button
+        const checkboxes = document.querySelectorAll('.book-checkbox');
+        const submitBtn = document.getElementById('submitBtn');
+        const progressText = document.getElementById('progressText');
+
+        function checkProgress() {
+            let checkedCount = 0;
+            checkboxes.forEach(cb => {
+                if (cb.checked) checkedCount++;
+            });
+
+            if (checkedCount === 3) {
+                submitBtn.disabled = false;
+                submitBtn.className = "w-full py-4 text-2xl font-black uppercase tracking-widest bg-red-600 text-white cursor-pointer hover:bg-red-500 brutal-border animate-pulse";
+                submitBtn.innerText = "ACEPTO LA PURGA Y EMPEZARÉ A LEER";
+                progressText.innerHTML = "<span class="text-green-500 font-bold uppercase">Condiciones aceptadas. Listo para ejecución.</span>";
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.className = "w-full py-4 text-2xl font-black uppercase tracking-widest bg-zinc-800 text-zinc-600 cursor-not-allowed transition-all duration-300";
+                submitBtn.innerText = `FALTAN ${3 - checkedCount} COMPROMISOS`;
+                progressText.innerText = "Acepta las condiciones de los 3 libros para habilitar tu reeducación.";
+            }
+        }
+
+        // Final Execution Logic
+        function executePurge() {
+            document.getElementById('mainContent').classList.add('hidden');
+            const finalScreen = document.getElementById('finalScreen');
+            finalScreen.classList.remove('hidden');
+            finalScreen.classList.add('flex');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
+
+
